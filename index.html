@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" data-font="md">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Codex AI 自動剪影片 × Muse AI 實戰教學網｜呂聰賢老師</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700;900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- 內部資源門禁保護遮罩 -->
+  <div id="auth-gate" class="auth-gate" role="dialog" aria-modal="true" aria-labelledby="auth-title">
+    <div class="auth-card">
+      <div class="auth-badge">🔒 內部資源門禁保護</div>
+      <div class="auth-icon" aria-hidden="true">🎬</div>
+      <h1 id="auth-title">Codex AI 自動剪影片 × Muse AI</h1>
+      <p class="auth-subtitle">聰賢老師 115/12/13 AI 自動化製片與工作流實戰教學網</p>
+      <form id="auth-form" class="auth-form" autocomplete="off">
+        <label for="access-key-input" class="sr-only">存取金鑰</label>
+        <input
+          id="access-key-input"
+          type="password"
+          placeholder="請輸入存取金鑰..."
+          required
+          autofocus
+        />
+        <button type="submit" class="btn btn-primary btn-block">驗證並進入教學網</button>
+      </form>
+      <p id="auth-error" class="auth-error" aria-live="polite"></p>
+      <div class="auth-footer">
+        <span>SHA-256 雜湊門禁驗證 · 僅供課程學員內部學習使用</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- 主應用容器 -->
+  <div id="app-shell" class="app-shell hidden">
+    <header class="top-header">
+      <div class="header-inner">
+        <div class="brand">
+          <span class="brand-icon" aria-hidden="true">🎬</span>
+          <div>
+            <div class="brand-title">Codex AI 自動剪影片 × Muse AI 實戰教學網</div>
+            <div class="brand-sub">聰賢老師 115.12.13 AI 代理人自動製片、Google Flow、剪映 6.01 與 Muse 全攻略</div>
+          </div>
+        </div>
+        <div class="header-actions">
+          <div class="font-switcher" role="group" aria-label="字級縮放">
+            <button type="button" class="font-btn active" data-font="md" title="標準字級">中</button>
+            <button type="button" class="font-btn" data-font="lg" title="大字級">大</button>
+            <button type="button" class="font-btn" data-font="xl" title="特大投影字級">特大</button>
+          </div>
+          <button id="theme-toggle" class="btn btn-ghost" type="button" title="切換深色／淺色模式">🌓 切換主題</button>
+          <button id="lock-btn" class="btn btn-outline" type="button" title="鎖定並登出">🔒 鎖定</button>
+        </div>
+      </div>
+
+      <nav class="tab-nav" aria-label="教學模組導覽">
+        <button class="tab-btn active" data-tab="overview">🧭 課程流程與總覽</button>
+        <button class="tab-btn" data-tab="slides">📑 簡報投影片 (59頁)</button>
+        <button class="tab-btn" data-tab="portfolio">🎬 作品集與製程 (7組)</button>
+        <button class="tab-btn" data-tab="skills">⚙️ 剪片 Skill 與 Muse 講義</button>
+        <button class="tab-btn" data-tab="prompts">✍️ 100條 Muse 提示詞</button>
+        <button class="tab-btn" data-tab="files">📦 創意素材與全部檔案 (179檔)</button>
+      </nav>
+    </header>
+
+    <main class="main-content">
+      <!-- 1. 課程流程與總覽 -->
+      <section id="tab-overview" class="tab-panel active">
+        <div class="hero-banner">
+          <div class="hero-text">
+            <span class="pill">115.12.13 Codex AI × Google Flow × 剪映 × Muse 實戰工作坊</span>
+            <h2>一句話啟動 AI 自動化製片：從換臉修圖、分鏡生成到自動剪輯匯出</h2>
+            <p>
+              本教學網完整收錄聰賢老師「1151213_CodexAI自動剪影片」全套教材，共 <strong>179 份檔案</strong>（涵蓋 4 套共 59 頁實戰簡報、<code>$photo-flow-jianying</code> 雙版本自動剪片技能、7 組完整圖影作品集、100 條 Muse 圖影提示詞與 27 支創意短片素材）。
+            </p>
+            <div class="hero-stats">
+              <div class="stat-box"><span class="stat-num" id="stat-slides">59</span><span class="stat-label">簡報投影片</span></div>
+              <div class="stat-box"><span class="stat-num" id="stat-portfolios">7</span><span class="stat-label">實戰作品專案</span></div>
+              <div class="stat-box"><span class="stat-num" id="stat-videos">71</span><span class="stat-label">AI 短片素材</span></div>
+              <div class="stat-box"><span class="stat-num" id="stat-prompts">100</span><span class="stat-label">Muse 圖影提示詞</span></div>
+              <div class="stat-box"><span class="stat-num" id="stat-files">179</span><span class="stat-label">完整教材檔</span></div>
+            </div>
+          </div>
+        </div>
+
+        <h3 class="section-title">🪜 課堂九大標準作業流程（Codex AI 自動剪影片 SOP）</h3>
+        <div class="step-timeline">
+          <div class="step-card">
+            <span class="step-num">STEP 01</span>
+            <strong>電腦設定 5 小時休眠</strong>
+            <span class="file-meta">防止電腦進入休眠導致 AI 代理人中斷作業。</span>
+          </div>
+          <div class="step-card">
+            <span class="step-num">STEP 02</span>
+            <strong>剪映 6.01 免升級路徑</strong>
+            <span class="file-meta">解壓縮至桌面並複製 <code>JianyingPro.exe</code> 路徑給 Codex，禁止自動升級以保留全部功能。</span>
+          </div>
+          <div class="step-card">
+            <span class="step-num">STEP 03</span>
+            <strong>ChatGPT &amp; Codex 桌機設定</strong>
+            <span class="file-meta">開啟「完整存取權」、「Computer Use」、「外掛程式」與「內建瀏覽器」，並釘選工作列。</span>
+          </div>
+          <div class="step-card">
+            <span class="step-num">STEP 04</span>
+            <strong>外掛與 Remotion 串接</strong>
+            <span class="file-meta">啟用 Gmail、Drive、Calendar、Remotion、Canva、GitHub，可用 <code>@remotion</code> 產製動態簡報片。</span>
+          </div>
+          <div class="step-card">
+            <span class="step-num">STEP 05</span>
+            <strong>建立任務資料夾 SOP</strong>
+            <span class="file-meta">於本機建立如 <code>C:\Codex\01</code>，並在 Codex 切換至該任務目錄再下達指令。</span>
+          </div>
+          <div class="step-card">
+            <span class="step-num">STEP 06</span>
+            <strong>安裝與調用影片技能</strong>
+            <span class="file-meta">匯入 <code>SKILL.md</code> 為全域技能，輸入 <code>$photo-flow-jianying</code> 即可呼叫。</span>
+          </div>
+          <div class="step-card">
+            <span class="step-num">STEP 07</span>
+            <strong>登入 Google Flow 並檢視點數</strong>
+            <span class="file-meta">免費版每天 50 點（Veo 3.1 每次 10 點），預先登入讓 Codex 透過瀏覽器自動生成。</span>
+          </div>
+          <div class="step-card">
+            <span class="step-num">STEP 08</span>
+            <strong>Gemini 製作創意換臉圖片</strong>
+            <span class="file-meta">上傳創意圖 + 個人照，切換「建立圖像」將人物替換，備齊於 <code>source/</code>。</span>
+          </div>
+          <div class="step-card">
+            <span class="step-num">STEP 09</span>
+            <strong>一鍵啟動全自動剪片交付</strong>
+            <span class="file-meta">放入設定畫面與素材後下令，自動完成修圖、Word 劇本、Veo 生成、配音字幕配樂與 MP4 匯出。</span>
+          </div>
+        </div>
+
+        <h3 class="section-title">👤 ChatGPT 個人化全域設定模板（第 9 頁重點）</h3>
+        <div class="grid-2">
+          <div class="card">
+            <div class="media-actions">
+              <span class="card-tag">全域偏好設定（可改為自己的姓名後貼上）</span>
+              <button id="copy-personalization-btn" class="btn btn-primary btn-sm" type="button">📋 一鍵複製設定</button>
+            </div>
+            <pre id="personalization-box" class="code-preview"></pre>
+          </div>
+          <div class="card">
+            <div class="media-actions">
+              <span class="card-tag gold">AI 工具實戰角色分工（課程海報摘要）</span>
+              <button id="copy-workflow-btn" class="btn btn-outline btn-sm" type="button">📋 複製教學流程全文</button>
+            </div>
+            <div id="poster-summary" style="margin-top:10px;"></div>
+            <h4 style="margin-top:16px;">課堂完整教學流程原文</h4>
+            <pre id="workflow-preview" class="code-preview" style="max-height:220px;"></pre>
+          </div>
+        </div>
+
+        <h3 class="section-title">🖼️ 課程宣傳海報與橫幅（點擊可燈箱放大）</h3>
+        <div id="posters-grid" class="grid-3"></div>
+      </section>
+
+      <!-- 2. 簡報投影片瀏覽器 -->
+      <section id="tab-slides" class="tab-panel">
+        <div class="panel-header">
+          <div>
+            <h2>📑 課程簡報投影片瀏覽器（共 59 頁）</h2>
+            <p>支援鍵盤 <code>←</code> / <code>→</code> 方向鍵換頁與頁碼跳轉，點擊主畫面可燈箱放大檢視。</p>
+          </div>
+          <div class="deck-switcher" id="deck-switcher"></div>
+        </div>
+
+        <div class="slide-viewer">
+          <div class="slide-stage">
+            <button id="slide-prev" class="slide-nav-btn prev" type="button" aria-label="上一頁">‹</button>
+            <img id="slide-main-img" src="" alt="投影片主畫面" />
+            <button id="slide-next" class="slide-nav-btn next" type="button" aria-label="下一頁">›</button>
+            <div class="slide-counter" id="slide-counter">1 / 16</div>
+          </div>
+          <div class="slide-toolbar">
+            <div id="slide-caption" class="slide-caption">載入投影片重點中...</div>
+            <div class="slide-jump">
+              <label for="slide-jump-input" class="file-meta">跳至頁碼</label>
+              <input id="slide-jump-input" type="number" min="1" max="17" value="1" />
+              <button id="slide-jump-btn" class="btn btn-outline btn-sm" type="button">前往</button>
+            </div>
+          </div>
+          <div class="slide-thumbs" id="slide-thumbs"></div>
+        </div>
+
+        <h3 class="section-title">📥 原始 PPTX / PDF 簡報檔案下載</h3>
+        <div id="pptx-downloads" class="grid-3"></div>
+      </section>
+
+      <!-- 3. 作品集與製程透視 -->
+      <section id="tab-portfolio" class="tab-panel">
+        <div class="panel-header">
+          <div>
+            <h2>🎬 實戰作品集與製程透視（創意影片 1–7）</h2>
+            <p>完整展示從 <code>source</code> 原圖、AI 換臉圖、Word 提示詞與旁白、Veo 3.1 分段短片到最終成片的全流程。</p>
+          </div>
+        </div>
+
+        <div id="portfolio-switcher" class="filter-bar"></div>
+        <div id="portfolio-detail"></div>
+      </section>
+
+      <!-- 4. 自動剪片 Skill 與 Muse 講義 -->
+      <section id="tab-skills" class="tab-panel">
+        <div class="panel-header">
+          <div>
+            <h2>⚙️ 自動剪片 Skill（SKILL.md）與 Muse AI 課程講義</h2>
+            <p>可切換標準全域版、付費進階版與免費精簡版，直接複製安裝與呼叫指令。</p>
+          </div>
+        </div>
+
+        <div class="grid-2" style="margin-bottom:20px;">
+          <div class="card">
+            <div class="media-actions">
+              <span class="card-tag">🚀 安裝與呼叫指令（自動剪影片.docx）</span>
+              <button id="copy-skill-cmd-btn" class="btn btn-primary btn-sm" type="button">📋 複製指令</button>
+            </div>
+            <pre id="skill-install-box" class="code-preview"></pre>
+          </div>
+          <div class="card">
+            <span class="card-tag gold">🎥 錄製影片變成技能 4 大要訣</span>
+            <div id="record-skill-box" style="margin-top:10px;"></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="media-actions" style="margin-bottom:10px;">
+            <div id="skill-version-tabs" class="filter-bar" style="margin-bottom:0;"></div>
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              <button id="copy-skill-md-btn" class="btn btn-primary btn-sm" type="button">📋 複製 SKILL.md</button>
+              <a id="download-skill-md-btn" class="btn btn-outline btn-sm" href="#" download>⬇ 下載原檔</a>
+            </div>
+          </div>
+          <pre id="skill-md-preview" class="code-preview expanded"></pre>
+        </div>
+
+        <h3 class="section-title">✨ Muse AI 一句話做影片講義與必裝外掛</h3>
+        <div class="grid-2">
+          <div class="card">
+            <div class="media-actions">
+              <span class="card-tag">Muse AI 課程講義全文</span>
+              <button id="copy-muse-guide-btn" class="btn btn-outline btn-sm" type="button">📋 複製講義全文</button>
+            </div>
+            <pre id="muse-guide-preview" class="code-preview"></pre>
+          </div>
+          <div class="card">
+            <span class="card-tag gold">🔌 課堂推薦三大 Muse 影片外掛與參考講義</span>
+            <ul class="bullet-list" style="margin-top:12px;">
+              <li>
+                <strong>Muse 影片提示詞工作流（六段式模板 → 生成 → 多段拼接）</strong><br />
+                <a href="https://github.com/masonmosen/muse-video-prompt-skill" target="_blank" rel="noopener noreferrer" style="color:var(--accent);">https://github.com/masonmosen/muse-video-prompt-skill</a>
+              </li>
+              <li>
+                <strong>影片創作虛擬劇組引擎（導演 / 編劇 / 攝影 / 美術 / 特效 / 聲音）</strong><br />
+                <a href="https://github.com/LuoJiangYong/muse-video-skill" target="_blank" rel="noopener noreferrer" style="color:var(--accent);">https://github.com/LuoJiangYong/muse-video-skill</a>
+              </li>
+              <li>
+                <strong>從構思到 MP4 動畫短片（角色、劇本、關鍵幀、生成、旁白、剪接）</strong><br />
+                <a href="https://github.com/sonlovinbot-team/Muse-animated-short-film" target="_blank" rel="noopener noreferrer" style="color:var(--accent);">https://github.com/sonlovinbot-team/Muse-animated-short-film</a>
+              </li>
+            </ul>
+            <div style="margin-top:16px; display:flex; gap:10px; flex-wrap:wrap;">
+              <a id="muse-ref-pdf" class="btn btn-primary btn-sm" href="#" download>⬇ 影片創作參考資料.pdf</a>
+              <a id="muse-pptx-dl" class="btn btn-outline btn-sm" href="#" download>⬇ 用Muse做影片-教學簡報.pptx</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. 100 條 Muse 提示詞庫 -->
+      <section id="tab-prompts" class="tab-panel">
+        <div class="panel-header">
+          <div>
+            <h2>✍️ 100 條 Muse 超寫實圖片與影片提示詞庫</h2>
+            <p>收錄自《Muse 圖片提示詞.docx》，涵蓋 50 條攝影生圖提示詞與 50 條 10 秒動態運鏡提示詞。</p>
+          </div>
+          <input id="muse-prompt-search" class="search-input" type="search" placeholder="搜尋提示詞（例如：9:16、微距、咖啡、富士山）..." />
+        </div>
+
+        <div class="filter-bar" id="muse-mode-filters">
+          <button class="filter-chip active" data-mode="全部">全部 (100)</button>
+          <button class="filter-chip" data-mode="圖片提示詞">📷 圖片提示詞 (50)</button>
+          <button class="filter-chip" data-mode="影片提示詞">🎥 影片提示詞 (50)</button>
+        </div>
+
+        <div class="filter-bar" id="muse-cat-filters">
+          <button class="filter-chip active" data-cat="全部">全部類別</button>
+          <button class="filter-chip" data-cat="人像寫真">人像寫真</button>
+          <button class="filter-chip" data-cat="美食食物">美食食物</button>
+          <button class="filter-chip" data-cat="物品產品">物品產品</button>
+          <button class="filter-chip" data-cat="旅遊風景">旅遊風景</button>
+          <button class="filter-chip" data-cat="日常生活與寵物">日常生活與寵物</button>
+        </div>
+
+        <div id="muse-prompts-grid" class="grid-2"></div>
+      </section>
+
+      <!-- 6. 創意素材與全部檔案 -->
+      <section id="tab-files" class="tab-panel">
+        <div class="panel-header">
+          <div>
+            <h2>📦 創意短片素材庫與全部教材檔案 (179 檔)</h2>
+            <p>收錄「創意圖片」資料夾內 27 支 Veo 動態示範短片與 2 張範例圖，以及全部 179 份課程原檔下載。</p>
+          </div>
+        </div>
+
+        <h3 class="section-title">🎥 創意圖片與 AI 動態示範短片（27 支影片 + 2 張圖）</h3>
+        <div id="creative-clips-grid" class="grid-3"></div>
+
+        <h3 class="section-title">📁 全部課程教材總表（179 檔）</h3>
+        <div class="filter-bar" style="align-items:center;">
+          <input id="file-search" class="search-input" type="search" placeholder="搜尋檔名、資料夾或副檔名（例如：.docx, .mp4, .pptx）..." />
+          <div id="file-ext-filters" style="display:flex; gap:6px; flex-wrap:wrap;">
+            <button class="filter-chip active" data-ext="全部">全部</button>
+            <button class="filter-chip" data-ext=".mp4">MP4 影片</button>
+            <button class="filter-chip" data-ext=".png,.jpg,.jpeg,.jfif">圖片</button>
+            <button class="filter-chip" data-ext=".docx,.md,.pdf,.pptx">講義簡報</button>
+          </div>
+        </div>
+        <div id="all-files-table" class="file-list-box"></div>
+      </section>
+    </main>
+  </div>
+
+  <!-- 圖片燈箱 -->
+  <div id="lightbox" class="lightbox hidden" role="dialog" aria-modal="true">
+    <button id="lightbox-close" class="lightbox-close" type="button" aria-label="關閉燈箱">✕</button>
+    <div class="lightbox-body">
+      <img id="lightbox-img" src="" alt="" />
+      <div class="lightbox-caption">
+        <span id="lightbox-title"></span>
+        <a id="lightbox-download" class="btn btn-primary" href="#" download>⬇ 下載原圖</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast 通知 -->
+  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
